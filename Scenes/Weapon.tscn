@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3 uid="uid://bvargpf14ufm6"]
+
+[ext_resource type="Texture2D" uid="uid://df0q5f3tpsxpv" path="res://Assets/Experimental/TestCharacter.png" id="1_m5ws0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sw2lr"]
+atlas = ExtResource("1_m5ws0")
+region = Rect2(32, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lstme"]
+atlas = ExtResource("1_m5ws0")
+region = Rect2(64, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p5ieq"]
+atlas = ExtResource("1_m5ws0")
+region = Rect2(96, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5b11"]
+atlas = ExtResource("1_m5ws0")
+region = Rect2(128, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lx1ig"]
+atlas = ExtResource("1_m5ws0")
+region = Rect2(160, 160, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sp1hs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sw2lr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lstme")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p5ieq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s5b11")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lx1ig")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Weapon" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="StaticBody2D"]
+sprite_frames = SubResource("SpriteFrames_sp1hs")
+frame = 4
+frame_progress = 0.35394695

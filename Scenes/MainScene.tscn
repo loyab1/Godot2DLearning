@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://5gewrn20ng5j"]
+
+[ext_resource type="PackedScene" uid="uid://07e8fqmx868h" path="res://Scenes/Player0.01.tscn" id="2_nhkr4"]
+[ext_resource type="Texture2D" uid="uid://b0ns71rlv28j1" path="res://icon.svg" id="2_tr2i4"]
+
+[node name="MainScene" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(458, 206)
+zoom = Vector2(4, 4)
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(524, 203)
+scale = Vector2(0.17968762, 0.203125)
+texture = ExtResource("2_tr2i4")
+
+[node name="Player0_01" parent="." instance=ExtResource("2_nhkr4")]
+position = Vector2(429, 202)

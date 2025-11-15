@@ -1,0 +1,78 @@
+[gd_scene load_steps=11 format=3 uid="uid://b3uwiej8at2d2"]
+
+[ext_resource type="Texture2D" uid="uid://b0ns71rlv28j1" path="res://icon.svg" id="1_8xinf"]
+[ext_resource type="Script" uid="uid://cjrou4qgytq2i" path="res://node_3d.gd" id="2_4mqg7"]
+[ext_resource type="Texture2D" uid="uid://lk5us1pwexd4" path="res://Assets/brackeys_platformer_assets/sprites/knight.png" id="3_7v7vq"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_4mqg7"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_7v7vq"]
+color = Color(0, 0.84313726, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arv4r"]
+atlas = ExtResource("3_7v7vq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1jas"]
+atlas = ExtResource("3_7v7vq")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0r03"]
+atlas = ExtResource("3_7v7vq")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jx4r4"]
+atlas = ExtResource("3_7v7vq")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_da2vk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_arv4r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1jas")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0r03")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jx4r4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -0.9999924
+offset_top = 1.0
+offset_right = 39.00001
+offset_bottom = 41.0
+scale = Vector2(28.78709, 16.19545)
+color = Color(0.8070431, 0.6528855, 0.6446494, 1)
+
+[node name="ProgressBar_Health" type="ProgressBar" parent="Background"]
+layout_mode = 0
+offset_left = 18.306812
+offset_top = 9.076622
+offset_right = 22.306812
+offset_bottom = 36.076622
+theme_override_styles/background = SubResource("StyleBoxLine_4mqg7")
+theme_override_styles/fill = SubResource("StyleBoxLine_7v7vq")
+value = 50.0
+show_percentage = false
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(591, 293)
+texture = ExtResource("1_8xinf")
+script = ExtResource("2_4mqg7")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D"]
+sprite_frames = SubResource("SpriteFrames_da2vk")
+frame_progress = 0.66948944
